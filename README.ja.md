@@ -195,21 +195,25 @@ EMEBAL_SIGN_IDENTITY="Emebal Local Signing" ./scripts/build-app.sh --install
 
 </details>
 
-### ほかのアプリやスクリプトから
+### スクリプトやほかのアプリから
 
-`emebal://translate` のリンクを開くと、⌘C Cを使わずに翻訳を表示できます。スクリプトやエディタ、ショートカットから使えます。翻訳するテキストはパーセントエンコードして `text=` のあとに付けます。`text` がなければクリップボードを翻訳します。
+⌘C Cでテキストを取得できない場合（ターミナルのEmacs、スクリプト、ショートカットなど）は、`emebal://translate`のURLを開きます。
 
 ```sh
-open "emebal://translate?text=Bonjour%20le%20monde"
+open -g "emebal://translate?text=Bonjour%20le%20monde"
 ```
 
-たとえばEmacsで、最後にキルまたはコピーしたテキストを翻訳するには次のようにします。
+- `text=`：翻訳するテキスト（URLエンコードし、スペースは`%20`）
+- `text`なし：クリップボードを翻訳
+- `-g`：今使っているアプリを前面にしたまま開く
+
+ターミナルのEmacsで、最後にコピーしたテキストを翻訳するには：
 
 ```elisp
 (defun emebal-translate-kill ()
   "Show the last kill in Emebal."
   (interactive)
-  (call-process "open" nil 0 nil
+  (call-process "open" nil 0 nil "-g"
                 (concat "emebal://translate?text="
                         (url-hexify-string (current-kill 0)))))
 ```
